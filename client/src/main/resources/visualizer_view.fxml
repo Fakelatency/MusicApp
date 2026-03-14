@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.musicapp.client.controller.VisualizerController"
+      stylesheets="@../style.css"
+      styleClass="visualizer-window"
+      prefWidth="600" prefHeight="400"
+      spacing="0"
+      style="-fx-background-color: rgba(20, 20, 20, 0.95); -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #444; -fx-border-width: 1;">
+
+    <!-- Custom Title Bar -->
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10;" onMousePressed="#handleWindowDragPressed" onMouseDragged="#handleWindowDragDragged">
+        <Label text="Sound Visualization" style="-fx-text-fill: #888; -fx-font-size: 12px;" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT"/>
+        <Button text="✕" onAction="#handleClose" style="-fx-background-color: transparent; -fx-text-fill: #888; -fx-font-size: 14px; -fx-cursor: hand;"/>
+    </HBox>
+
+    <VBox spacing="10" alignment="CENTER" style="-fx-padding: 0 20 20 20;" VBox.vgrow="ALWAYS">
+        <HBox fx:id="visualizerContainer" alignment="BOTTOM_CENTER" spacing="5" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS"/>
+        
+        <HBox spacing="20" alignment="CENTER">
+            <Label fx:id="codecLabel" text="Format: -" style="-fx-font-size: 14px; -fx-text-fill: #888;"/>
+            <Label fx:id="sampleRateLabel" text="Rate: -" style="-fx-font-size: 14px; -fx-text-fill: #888;"/>
+            <Label fx:id="channelsLabel" text="Channels: -" style="-fx-font-size: 14px; -fx-text-fill: #888;"/>
+        </HBox>
+    </VBox>
+
+</VBox>

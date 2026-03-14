@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.musicapp.client.controller.MainController"
+           fx:id="mainRoot"
+           styleClass="root">
+    
+    <VBox styleClass="main-container" spacing="15" VBox.vgrow="ALWAYS">
+        <!-- Custom Title Bar -->
+        <HBox alignment="CENTER_RIGHT" spacing="10" onMousePressed="#handleWindowDragPressed" onMouseDragged="#handleWindowDragDragged" style="-fx-padding: 5 10 5 10;">
+            <Label text="Music App" style="-fx-text-fill: -fx-secondary-text-color; -fx-font-size: 12px;" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="✕" onAction="#handleClose" style="-fx-background-color: transparent; -fx-text-fill: -fx-secondary-text-color; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        </HBox>
+
+        <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+            
+            <!-- MUSIC TAB -->
+            <Tab text="%tab.music">
+                <VBox spacing="20">
+                    <HBox spacing="20" VBox.vgrow="ALWAYS">
+                        <!-- Library Card -->
+                        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+                                <Label text="%music.songs" styleClass="header-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="%music.upload" onAction="#handleUpload" minWidth="100"/>
+                                <Button text="%music.refresh" onAction="#handleRefresh" minWidth="100"/>
+                            </HBox>
+                            <ListView fx:id="songListView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                        
+                        <!-- History Card -->
+                        <VBox styleClass="card" prefWidth="250" spacing="15">
+                            <Label text="%music.history" styleClass="sub-header-label"/>
+                            <ListView fx:id="historyListView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Player Bar Card -->
+                    <HBox styleClass="card" alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15 25;">
+                        <!-- Now Playing -->
+                        <VBox alignment="CENTER_LEFT" prefWidth="200" maxWidth="200">
+                            <Label text="NOW PLAYING" style="-fx-font-size: 10px; -fx-text-fill: -fx-secondary-text-color; -fx-font-weight: bold;"/>
+                            <Label fx:id="nowPlayingLabel" text="%music.not_playing" style="-fx-font-size: 14px; -fx-font-weight: bold;" maxWidth="190" textOverrun="ELLIPSIS" ellipsisString="..."/>
+                        </VBox>
+                        
+                        <!-- Controls & Progress -->
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS" spacing="5">
+                            <HBox spacing="20" alignment="CENTER">
+                                <Button text="⏮" styleClass="icon-button"/>
+                                <Button text="▶" onAction="#handlePlay" styleClass="icon-button, primary" style="-fx-background-color: -fx-primary-color; -fx-text-fill: -fx-bg-color; -fx-background-radius: 50; -fx-font-size: 24px; -fx-min-width: 50; -fx-min-height: 50;"/>
+                                <Button text="⏸" onAction="#handlePause" styleClass="icon-button"/>
+                                <Button text="⏹" onAction="#handleStop" styleClass="icon-button"/>
+                                <Button text="⏭" styleClass="icon-button"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER" maxWidth="500">
+                                <Label fx:id="currentTimeLabel" text="00:00" style="-fx-font-size: 11px; -fx-text-fill: -fx-secondary-text-color;"/>
+                                <Slider fx:id="progressSlider" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="totalTimeLabel" text="00:00" style="-fx-font-size: 11px; -fx-text-fill: -fx-secondary-text-color;"/>
+                            </HBox>
+                        </VBox>
+                        
+                        <!-- Volume & Extras -->
+                        <HBox alignment="CENTER_RIGHT" spacing="15" prefWidth="200">
+                            <Label text="🔊" style="-fx-text-fill: -fx-secondary-text-color;"/>
+                            <Slider fx:id="volumeSlider" min="0" max="1" value="0.5" prefWidth="80"/>
+                            <Button text="📊" onAction="#handleOpenVisualizer" style="-fx-background-color: transparent; -fx-font-size: 16px; -fx-text-fill: -fx-text-color;">
+                                <tooltip>
+                                    <Tooltip text="Visualizer"/>
+                                </tooltip>
+                            </Button>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- POMODORO TAB -->
+            <Tab text="%tab.pomodoro">
+                <StackPane>
+                    <VBox styleClass="card" maxWidth="400" maxHeight="450" alignment="CENTER" spacing="30">
+                        <Label fx:id="timerModeLabel" text="%pomodoro.work" styleClass="sub-header-label"/>
+                        <Label fx:id="timerLabel" text="25:00" style="-fx-font-size: 72px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI Light';"/>
+                        
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="-5m" onAction="#handleDecreaseTime" style="-fx-min-width: 50;"/>
+                            <Button text="+5m" onAction="#handleIncreaseTime" style="-fx-min-width: 50;"/>
+                        </HBox>
+                        
+                        <HBox spacing="20" alignment="CENTER">
+                            <Button text="%pomodoro.start" onAction="#handleStartTimer" styleClass="button, primary" style="-fx-min-width: 100; -fx-font-size: 16px;"/>
+                            <Button text="%pomodoro.stop" onAction="#handleStopTimer" style="-fx-min-width: 80;"/>
+                            <Button text="%pomodoro.reset" onAction="#handleResetTimer" style="-fx-min-width: 80;"/>
+                        </HBox>
+                        
+                        <HBox spacing="15" alignment="CENTER" style="-fx-padding: 20 0 0 0; -fx-border-color: -fx-accent-color; -fx-border-width: 1 0 0 0;">
+                            <Button text="%pomodoro.set_work" onAction="#handleSetWork" style="-fx-background-color: transparent; -fx-text-fill: -fx-secondary-text-color; -fx-underline: true;"/>
+                            <Button text="%pomodoro.set_break" onAction="#handleSetBreak" style="-fx-background-color: transparent; -fx-text-fill: -fx-secondary-text-color; -fx-underline: true;"/>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+            </Tab>
+
+            <!-- ALARM TAB -->
+            <Tab text="%tab.alarm">
+                <HBox spacing="20" style="-fx-padding: 20 0;">
+                    <!-- Alarms List -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                        <Label text="%alarm.title" styleClass="header-label"/>
+                        <ListView fx:id="alarmListView" VBox.vgrow="ALWAYS"/>
+                        <Button text="%alarm.delete" onAction="#handleDeleteAlarm" style="-fx-background-color: #331111; -fx-text-fill: #ff5555; -fx-border-color: #552222; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    
+                    <!-- New Alarm -->
+                    <VBox styleClass="card" spacing="20" alignment="TOP_CENTER" prefWidth="320">
+                        <Label text="%alarm.new" styleClass="header-label"/>
+                        
+                        <HBox spacing="10" alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.1); -fx-background-radius: 15; -fx-padding: 15; -fx-border-color: -fx-accent-color; -fx-border-radius: 15;">
+                            <ListView fx:id="hourListView" prefHeight="160" prefWidth="70" styleClass="picker-list"/>
+                            <Label text=":" style="-fx-font-size: 32px; -fx-text-fill: -fx-secondary-text-color; -fx-padding: 0 0 10 0;"/>
+                            <ListView fx:id="minuteListView" prefHeight="160" prefWidth="70" styleClass="picker-list"/>
+                        </HBox>
+                        
+                        <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity">
+                            <Label text="Sound" styleClass="sub-header-label" style="-fx-font-size: 10px;"/>
+                            <ComboBox fx:id="alarmSongComboBox" promptText="%alarm.select_sound" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button text="%alarm.add" onAction="#handleAddAlarm" styleClass="button, primary" style="-fx-font-size: 16px; -fx-min-width: 200;"/>
+                        <Label fx:id="alarmStatusLabel" text="" style="-fx-font-size: 12px; -fx-text-fill: -fx-secondary-text-color;"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- SETTINGS TAB -->
+            <Tab text="%tab.settings">
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox styleClass="card" spacing="25" prefWidth="400">
+                        <Label text="%tab.settings" styleClass="header-label"/>
+                        
+                        <VBox spacing="10">
+                            <Label text="%settings.theme" styleClass="sub-header-label"/>
+                            <ComboBox fx:id="themeComboBox" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <VBox spacing="10">
+                            <Label text="%settings.language" styleClass="sub-header-label"/>
+                            <ComboBox fx:id="languageComboBox" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <Separator style="-fx-opacity: 0.1;"/>
+                        
+                        <Button text="Switch to Mini Mode" onAction="#handleWidgetMode" maxWidth="Infinity"/>
+                    </VBox>
+                    
+                    <VBox styleClass="card" spacing="15" prefWidth="400">
+                        <Label text="%settings.equalizer" styleClass="header-label"/>
+                        <HBox fx:id="equalizerContainer" spacing="10" alignment="CENTER" prefHeight="200"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+            
+        </TabPane>
+        
+        <!-- Resize Grip -->
+        <HBox alignment="BOTTOM_RIGHT" style="-fx-padding: 0 5 5 0;">
+            <Label text="◢" onMousePressed="#handleResizePressed" onMouseDragged="#handleResizeDragged" style="-fx-text-fill: -fx-secondary-text-color; -fx-cursor: se-resize; -fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+</StackPane>
+

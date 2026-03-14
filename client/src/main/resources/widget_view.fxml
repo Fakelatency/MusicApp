@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.musicapp.client.controller.WidgetController"
+            styleClass="widget-root"
+            stylesheets="@../style.css"
+            prefWidth="300" prefHeight="150"
+            minWidth="300" minHeight="150"
+            maxWidth="300" maxHeight="150">
+
+    <VBox spacing="5" alignment="CENTER" 
+        prefWidth="300" prefHeight="150"
+        minWidth="300" minHeight="150"
+        maxWidth="300" maxHeight="150"
+        style="-fx-background-color: rgba(30, 30, 30, 0.9); -fx-background-radius: 15; -fx-padding: 10; -fx-border-color: rgba(255,255,255,0.1); -fx-border-radius: 15; -fx-border-width: 1;">
+        
+        <!-- Top Bar -->
+        <HBox alignment="CENTER_RIGHT">
+            <Button text="⤢" onAction="#handleExpand" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand;"/>
+            <Button text="✕" onAction="#handleClose" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        </HBox>
+
+        <!-- Song Info -->
+        <Label fx:id="songTitleLabel" text="Not Playing" 
+               prefHeight="40" minHeight="40" maxHeight="40"
+               style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" 
+               wrapText="true" textAlignment="CENTER"/>
+        
+        <!-- Visualizer -->
+        <HBox fx:id="visualizerContainer" alignment="BOTTOM_CENTER" 
+              prefHeight="40" minHeight="40" maxHeight="40"
+              spacing="2" style="-fx-background-color: transparent;"/>
+
+        <!-- Controls -->
+        <HBox spacing="15" alignment="CENTER" prefHeight="40" minHeight="40" maxHeight="40">
+            <Button text="⏮" styleClass="icon-button"/>
+            <Button fx:id="playPauseButton" text="▶" onAction="#handlePlayPause" styleClass="icon-button" style="-fx-font-size: 18px;"/>
+            <Button text="⏭" styleClass="icon-button"/>
+        </HBox>
+    </VBox>
+</StackPane>
